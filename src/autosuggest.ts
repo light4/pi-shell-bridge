@@ -63,7 +63,9 @@ export class AutosuggestEditor extends CustomEditor {
 	}
 
 	override render(width: number): string[] {
-		const lines = super.render(width);
+		// Copy before drawing into it: since pi 1.6, components may return a
+		// cached render array that must not be modified in place.
+		const lines = [...super.render(width)];
 		try {
 			const suffix = this.suggestion();
 			if (!suffix) return lines;
